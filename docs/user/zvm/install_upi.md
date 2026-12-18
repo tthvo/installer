@@ -81,6 +81,10 @@ You must configure the network connectivity between machines to allow cluster co
 
     All the machines require connectivity to reserved port ranges 10250-12252 and 9000-9999 on every other machine for OpenShift platform components.
 
+* Konnectivity
+
+    During bootstrapping, the control plane machines require connectivity to port 8091 on the bootstrap machine, where the konnectivity proxy server runs. The port is only needed until the bootstrap machine is destroyed. Compute machines join the cluster after the control plane has taken over, so they never connect to this port.
+
 ## DNS requirements
 
 * Kubernetes API

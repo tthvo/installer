@@ -67,6 +67,23 @@ resource "google_compute_firewall" "bootstrap_in_ssh" {
   }
 }
 
+resource "google_compute_firewall" "bootstrap_in_konnectivity" {
+  provider = google-beta
+
+  name = "${var.infra_id}-bootstrap-in-konnectivity"
+  source_tags = [
+    "${var.infra_id}-master"
+  ]
+  target_tags = [
+    "${var.infra_id}-bootstrap"
+  ]
+  network = "${var.cluster_network}"
+  allow {
+    protocol = "tcp"
+    ports = ["8091"]
+  }
+}
+
 resource "google_compute_firewall" "api" {
   provider = google-beta
 
